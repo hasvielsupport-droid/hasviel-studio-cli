@@ -118,6 +118,27 @@ Then tell your agent:
 > Run a deep Hasviel audit, group the fixes by engine, and use the master
 > prompt from the report for each group.
 
+## Packages
+
+| Package | What it is | Status |
+|---|---|---|
+| `hasviel` (npm) | CLI + MCP server + API client in one package | **Not published yet** — owner step, see [docs/PUBLISHING.md](docs/PUBLISHING.md). Use the git clone route in [docs/INSTALL.md](docs/INSTALL.md) today |
+| GitHub release | Tagged source releases of this repo | [Releases](https://github.com/hasvielsupport-droid/hasviel-studio-cli/releases) |
+| WordPress plugin | Scan your own site from wp-admin with an API key | Prepared separately; needs the public API switched on |
+| Browser | Free guest scan, nothing to install | Live at [hasvielstudio.site](https://hasvielstudio.site) |
+
+Install guides for every route, plus troubleshooting:
+[docs/INSTALL.md](docs/INSTALL.md). Token-saving agent prompt patterns:
+[docs/AGENT-PROMPTS.md](docs/AGENT-PROMPTS.md).
+
+## Contributors
+
+Built and maintained by **Hasviel Studio**
+([@hasvielsupport-droid](https://github.com/hasvielsupport-droid)).
+Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+Please never commit API keys or private service code; this repo holds
+only the open clients.
+
 ## Plans and quota
 
 Free: **3 scans per week**, one shared pool across browser, CLI and MCP.

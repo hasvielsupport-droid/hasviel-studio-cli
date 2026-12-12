@@ -11,14 +11,16 @@
     "hasviel": "bin/hasviel.mjs"
   },
   "files": [
-    "bin",
-    "lib",
-    "mcp",
-    "assets",
-    "README.md",
+    "CHANGELOG.md",
     "LICENSE",
+    "README.md",
+    "assets",
+    "bin",
+    "docs/AGENT-PROMPTS.md",
+    "docs/INSTALL.md",
+    "lib",
     "logo.png",
-    "CHANGELOG.md"
+    "mcp"
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs",
@@ -58,5 +60,11 @@
   "publishConfig": {
     "access": "public"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "contributors": [
+    {
+      "name": "Hasviel Studio",
+      "url": "https://hasvielstudio.site"
+    }
+  ]
 }
