@@ -1,0 +1,10 @@
+name: Bug report
+description: Something in the CLI or MCP client is broken
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened? }
+    validations: { required: true }
+  - type: textarea
+    id: repro
+    attributes: { label: Steps to reproduce (never paste your API key) }
