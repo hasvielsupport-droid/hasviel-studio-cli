@@ -58,14 +58,22 @@ npm install -g hasviel   # or install once
 
 ## What you get
 
-<p align="center"><img src="assets/report-preview.svg" alt="Hasviel audit report preview with score and check areas" width="82%"></p>
-<!-- Real dashboard screenshot: save the owner-dashboard capture as assets/dashboard.png (email/private data excluded), then replace the preview above with: <img src="assets/dashboard.png" alt="Hasviel Studio dashboard showing security health score, scans completed and reports generated" width="100%"> -->
+Sample findings only — shown for `example.com`, with **no sensitive data**:
+no account email, no API key, no scan ID and no private code. The images
+show the kind of findings Hasviel reports and how each one can be fixed.
+
+| Free findings | Pro findings |
+|---|---|
+| <img src="assets/free-findings.svg" alt="Free plan sample findings with score, severity counts and plain-language fixes; master prompts unlock with Pro" width="100%"> | <img src="assets/pro-findings.svg" alt="Pro plan sample findings with full per-engine brief, branded PDF and copy-ready master prompts" width="100%"> |
+| Score, severity counts, plain-language findings and fix direction, chart + JSON export. **3 scans per week.** | Full per-engine brief, line-level Coder detail, branded PDF, higher limits, and **copy-ready master prompts**. |
+
+> **Master prompts are a Pro feature.** Free shows what was found and the
+> fix direction; to view and copy the master prompts — one combined prompt
+> and one per engine for Cursor, Claude Code, Codex or any coding agent —
+> you need the **Pro plan**.
 
 - A **score out of 100** and findings grouped by severity.
 - **Simplified mode** for founders, **Coder mode** with line-level detail.
-- A clear fix for every finding, plus **master prompts**: one combined
-  prompt and one per engine, ready to paste into Cursor, Claude Code,
-  Codex or any coding agent. Pro adds the full brief and branded PDF.
 - JSON output and CI exit codes, so a high-severity problem fails the build.
 
 ## Real numbers, no inflated claims
