@@ -1,0 +1,37 @@
+# Hasviel Studio CLI & MCP
+
+> Website security, SEO and health audit for humans and AI coding agents.
+> Plain-language findings, a clear fix for each problem, and copy-ready
+> master prompts. Browser scanner, CLI for terminal/CI, MCP server for
+> coding agents (Claude Code, Cursor, Codex and any MCP client).
+
+## What it checks
+- 9 engines, 18 check areas (13 website + 6 code; Old JS Libraries in both)
+- 834 known vulnerabilities across 71 old JS libraries
+- 222 leaked-key patterns (keys always hidden in reports)
+- Areas: Network & Headers, TLS Certificate, Email & DNS, HTTP Protocol,
+  Exposure Checks (DAST), Bug Hunter, SEO, Performance, Accessibility,
+  API Security, Privacy & Trackers, Subdomain Takeover, Old JavaScript
+  Libraries; code: Code Patterns (SAST), Secrets in Code, Dependencies,
+  Project Setup & Files, Library Licences
+
+## Use
+- Browser (free guest scan): https://hasvielstudio.site
+- CLI: git clone https://github.com/hasvielsupport-droid/hasviel-studio-cli
+  then `node bin/hasviel.mjs audit https://your-site.com`
+  (npm `npx hasviel` after publication; not published yet)
+- MCP tools: audit_url, get_scan, list_scans, account
+- API key: Dashboard -> Settings -> API Keys; env HASVIEL_API_KEY
+- Free: 3 scans/week shared pool. Pro: higher limits, full briefs,
+  branded PDF, master prompts.
+
+## Honest status
+- Public API is owner-switched; until enabled it returns
+  503 public_api_disabled and keys cannot be created.
+- This repo holds only open MIT clients; no scanner/private code.
+- Only audit websites you own or are authorised to test.
+
+## Docs
+- Install: docs/INSTALL.md
+- Agent prompts (token-saving): docs/AGENT-PROMPTS.md
+- Publishing: docs/PUBLISHING.md

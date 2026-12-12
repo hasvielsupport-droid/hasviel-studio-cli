@@ -1,7 +1,7 @@
 {
   "name": "hasviel",
   "version": "0.2.0",
-  "description": "Hasviel Studio CLI and MCP server \u2014 audit a website for security, SEO and health problems in plain language",
+  "description": "Website security, SEO and health audit CLI and MCP server for AI coding agents \u2014 plain-language findings, clear fixes and copy-ready master prompts",
   "type": "module",
   "main": "lib/client.mjs",
   "exports": {
@@ -20,7 +20,8 @@
     "docs/INSTALL.md",
     "lib",
     "logo.png",
-    "mcp"
+    "mcp",
+    "llms.txt"
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs",
@@ -41,21 +42,32 @@
     "url": "https://github.com/hasvielsupport-droid/hasviel-studio-cli/issues"
   },
   "keywords": [
-    "website-security",
-    "security-audit",
-    "seo-audit",
-    "website-checker",
+    "website-security-audit",
+    "seo-audit-tool",
+    "website-health-check",
+    "security-scanner",
     "vulnerability-scanner",
-    "cli",
-    "mcp",
+    "mcp-server",
     "model-context-protocol",
+    "cli-tool",
     "ai-coding-agent",
-    "ci",
+    "claude-code",
+    "cursor",
+    "codex",
     "devsecops",
-    "headers",
-    "tls",
-    "accessibility",
-    "performance"
+    "ci-cd",
+    "security-headers",
+    "tls-checker",
+    "accessibility-audit",
+    "performance-audit",
+    "privacy-audit",
+    "api-security",
+    "secret-scanning",
+    "dependency-check",
+    "subdomain-takeover",
+    "website-monitoring",
+    "plain-language",
+    "fix-prompts"
   ],
   "publishConfig": {
     "access": "public"

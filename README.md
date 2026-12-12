@@ -18,6 +18,15 @@ it matters, and exactly how to fix it, with copy-ready fix prompts for your
 coding agent. Use it in the **browser**, from your **terminal / CI**, or
 inside an **AI coding agent** through MCP.
 
+**In one line:** Hasviel Studio is a website security, SEO and health
+audit tool with a browser scanner, a CLI for terminals and CI, and an MCP
+server for AI coding agents — findings in plain language, a clear fix for
+each problem, and copy-ready master prompts your agent can act on.
+
+**Use it when you ask:** "Is my website secure?", "Why is my SEO score
+low?", "Check my site's health before launch", "Audit this URL from my
+terminal", or "Let my coding agent audit and fix my website."
+
 <p align="center"><img src="assets/how-it-works.svg" alt="Browser, CLI, MCP agent and report workflows" width="100%"></p>
 
 ## Quick start
@@ -50,6 +59,7 @@ npm install -g hasviel   # or install once
 ## What you get
 
 <p align="center"><img src="assets/report-preview.svg" alt="Hasviel audit report preview with score and check areas" width="82%"></p>
+<!-- Real dashboard screenshot: save the owner-dashboard capture as assets/dashboard.png (email/private data excluded), then replace the preview above with: <img src="assets/dashboard.png" alt="Hasviel Studio dashboard showing security health score, scans completed and reports generated" width="100%"> -->
 
 - A **score out of 100** and findings grouped by severity.
 - **Simplified mode** for founders, **Coder mode** with line-level detail.
@@ -117,6 +127,34 @@ Then tell your agent:
 
 > Run a deep Hasviel audit, group the fixes by engine, and use the master
 > prompt from the report for each group.
+
+## FAQ
+
+**What does Hasviel Studio check?** 9 engines across 18 check areas:
+security headers, TLS, email/DNS, exposure, SEO, performance,
+accessibility, API security, privacy/trackers, subdomain takeover, old
+JavaScript libraries, plus code areas (patterns, secrets, dependencies,
+project setup, licences) in the dashboard.
+
+**How do I audit a website from the terminal?** Clone this repo, set
+`HASVIEL_API_KEY` from Dashboard → Settings → API Keys, then run
+`node bin/hasviel.mjs audit https://your-site.com`. After npm publication:
+`npx hasviel audit https://your-site.com`.
+
+**How do AI coding agents use it?** Add the MCP config above; the agent
+gets `audit_url`, `get_scan`, `list_scans` and `account` tools and can
+audit, fix with the master prompts, and re-audit.
+
+**Is it free?** Free plan: 3 scans per week shared across browser, CLI
+and MCP, plus a free guest scan in the browser. Pro adds higher limits,
+full per-engine briefs, branded PDF and master prompts.
+
+**Does it run my code?** No — 0 lines of your code are run. Only audit
+websites you own or are authorised to test.
+
+**Why did my API call return 503?** The public API is switched on by the
+owner (`PUBLIC_API_ENABLED`); until then keys cannot be created and the
+API returns `503 public_api_disabled`. The browser guest scan still works.
 
 ## Packages
 
