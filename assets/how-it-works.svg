@@ -1,7 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">
-<rect width="1200" height="360" fill="#f0fdf4"/><g font-family="Arial" text-anchor="middle">
-<g><rect x="45" y="95" width="240" height="150" rx="24" fill="#14532d"/><text x="165" y="160" font-size="30" font-weight="800" fill="white">Browser</text><text x="165" y="205" font-size="22" fill="#bbf7d0">free guest scan</text></g>
-<g><rect x="345" y="95" width="240" height="150" rx="24" fill="#166534"/><text x="465" y="160" font-size="30" font-weight="800" fill="white">CLI / CI</text><text x="465" y="205" font-size="22" fill="#bbf7d0">exit-code gate</text></g>
-<g><rect x="645" y="95" width="240" height="150" rx="24" fill="#15803d"/><text x="765" y="160" font-size="30" font-weight="800" fill="white">MCP agent</text><text x="765" y="205" font-size="22" fill="#dcfce7">audit + fix loop</text></g>
-<g><rect x="945" y="95" width="210" height="150" rx="24" fill="#052e16"/><text x="1050" y="160" font-size="28" font-weight="800" fill="white">Report</text><text x="1050" y="205" font-size="22" fill="#bbf7d0">prompts + PDF</text></g>
-<text x="600" y="55" font-size="34" font-weight="800" fill="#14532d">One audit, every workflow</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380">
+<rect width="1280" height="380" fill="#f2fbf5"/>
+<text x="640" y="58" text-anchor="middle" font-family="Arial" font-size="34" font-weight="800" fill="#07301f">One audit, three easy ways in</text>
+<g font-family="Arial">
+<g><rect x="50" y="100" width="340" height="190" rx="22" fill="#fff" stroke="#bfe6cf" stroke-width="2"/><text x="80" y="152" font-size="28" font-weight="800" fill="#07301f">🌐 Browser</text><text x="80" y="195" font-size="21" fill="#335244">Free guest scan,</text><text x="80" y="226" font-size="21" fill="#335244">nothing to install.</text><text x="80" y="268" font-size="20" font-weight="700" fill="#15803d">hasvielstudio.site</text></g>
+<g><rect x="470" y="100" width="340" height="190" rx="22" fill="#06231a"/><text x="500" y="152" font-size="28" font-weight="800" fill="#fff">&gt;_ Terminal / CI</text><text x="500" y="195" font-size="21" fill="#bbf7d0">One command, JSON out,</text><text x="500" y="226" font-size="21" fill="#bbf7d0">exit codes for pipelines.</text><text x="500" y="268" font-family="monospace" font-size="19" fill="#86efac">hasviel audit &lt;url&gt;</text></g>
+<g><rect x="890" y="100" width="340" height="190" rx="22" fill="#fff" stroke="#bfe6cf" stroke-width="2"/><text x="920" y="152" font-size="28" font-weight="800" fill="#07301f">🤖 AI agent (MCP)</text><text x="920" y="195" font-size="21" fill="#335244">Cursor, Claude Code,</text><text x="920" y="226" font-size="21" fill="#335244">Codex audit for you.</text><text x="920" y="268" font-size="20" font-weight="700" fill="#15803d">4 MCP tools</text></g>
+</g>
+<path d="M220 300 C420 345 860 345 1060 300" stroke="#22c55e" stroke-width="4" fill="none" stroke-dasharray="10 8"/>
+<rect x="470" y="318" width="340" height="44" rx="22" fill="#dcfce7"/><text x="640" y="347" text-anchor="middle" font-family="Arial" font-size="21" font-weight="800" fill="#14532d">Same report · same quota pool</text>
+</svg>
