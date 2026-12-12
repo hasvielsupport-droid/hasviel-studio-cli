@@ -1,21 +1,62 @@
 {
   "name": "hasviel",
   "version": "0.2.0",
-  "description": "Hasviel Studio CLI and MCP server — audit a website for security, SEO and health problems in plain language",
+  "description": "Hasviel Studio CLI and MCP server \u2014 audit a website for security, SEO and health problems in plain language",
   "type": "module",
   "main": "lib/client.mjs",
-  "exports": { ".": "./lib/client.mjs" },
-  "bin": { "hasviel": "bin/hasviel.mjs" },
-  "files": ["bin", "lib", "mcp", "README.md", "LICENSE", "logo.png"],
+  "exports": {
+    ".": "./lib/client.mjs"
+  },
+  "bin": {
+    "hasviel": "bin/hasviel.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "mcp",
+    "assets",
+    "README.md",
+    "LICENSE",
+    "logo.png",
+    "CHANGELOG.md"
+  ],
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "mcp": "node mcp/server.mjs"
+    "mcp": "node mcp/server.mjs",
+    "prepublishOnly": "npm test"
   },
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "license": "MIT",
   "author": "Hasviel Studio",
   "homepage": "https://hasvielstudio.site",
-  "repository": { "type": "git", "url": "git+https://github.com/hasvielsupport-droid/hasviel-studio-cli.git" },
-  "bugs": { "url": "https://github.com/hasvielsupport-droid/hasviel-studio-cli/issues" },
-  "keywords": ["security", "seo", "audit", "website-checker", "cli", "mcp", "model-context-protocol"]
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hasvielsupport-droid/hasviel-studio-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hasvielsupport-droid/hasviel-studio-cli/issues"
+  },
+  "keywords": [
+    "website-security",
+    "security-audit",
+    "seo-audit",
+    "website-checker",
+    "vulnerability-scanner",
+    "cli",
+    "mcp",
+    "model-context-protocol",
+    "ai-coding-agent",
+    "ci",
+    "devsecops",
+    "headers",
+    "tls",
+    "accessibility",
+    "performance"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false
 }

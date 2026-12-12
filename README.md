@@ -1,140 +1,102 @@
-# Hasviel Studio — CLI & MCP
+<p align="center"><img src="assets/banner.svg" alt="Hasviel Studio CLI and MCP website security and SEO audit" width="100%"></p>
 
-![Hasviel Studio tree logo](logo.png)
+<p align="center">
+  <a href="https://hasvielstudio.site"><img alt="Website" src="https://img.shields.io/badge/website-hasvielstudio.site-166534"></a>
+  <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
+  <img alt="Node 18+" src="https://img.shields.io/badge/node-%3E%3D18-339933">
+  <a href="https://github.com/hasvielsupport-droid/hasviel-studio-cli/releases"><img alt="GitHub release" src="https://img.shields.io/github/v/release/hasvielsupport-droid/hasviel-studio-cli"></a>
+  <a href="https://github.com/hasvielsupport-droid/hasviel-studio-cli/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/hasvielsupport-droid/hasviel-studio-cli"></a>
+</p>
+
+# Hasviel Studio CLI & MCP — website security, SEO and health audit
 
 **Know your app. Secure your future.**
 
-Hasviel Studio audits websites and apps for security, SEO and health
-problems and explains every finding in plain language, with a clear fix for
-each one. This repository contains the open-source clients for it:
+You built it with AI. Do you know what is inside? Hasviel Studio audits a
+live website and explains every problem in plain language: what it is, why
+it matters, and exactly how to fix it, with copy-ready fix prompts for your
+coding agent. Use it in the **browser**, from your **terminal / CI**, or
+inside an **AI coding agent** through MCP.
 
-- a **CLI** (`hasviel`) for your terminal and CI pipelines, and
-- an **MCP server** so AI coding tools can run audits for you.
+<p align="center"><img src="assets/how-it-works.svg" alt="Browser, CLI, MCP agent and report workflows" width="100%"></p>
 
-Both talk to the Hasviel Studio API at
-[hasvielstudio.site](https://hasvielstudio.site). They contain no scanner
-of their own and never invent results — every score and finding comes from
-the service. Only audit websites you own or are authorised to test.
+## Quick start
 
-## What gets checked
+| Where | How | Status |
+|---|---|---|
+| Browser | Free guest scan at [hasvielstudio.site](https://hasvielstudio.site) | Live |
+| Terminal | `git clone` below, then `node bin/hasviel.mjs audit <url>` | Live in this repo |
+| npm / npx | `npx hasviel audit <url>` | **Not published yet** — owner step, see [docs/PUBLISHING.md](docs/PUBLISHING.md) |
+| AI agent (MCP) | Add the config below to your MCP client | Live in this repo |
 
-The service runs **9 engines** covering **18 check areas** — 13 for a live
-website and 6 for your code, with Old JS Libraries counted in both, which
-is why 13 + 6 = 18 unique areas. Areas are not engines.
-
-**Website (13):** Network & Headers · TLS Certificate · Email & DNS ·
-HTTP Protocol · Exposure Checks (DAST) · Bug Hunter · SEO · Performance ·
-Accessibility · API Security · Privacy & Trackers · Subdomain Takeover ·
-Old JavaScript Libraries
-
-**Code (6):** Code Patterns (SAST) · Secrets in Code · Dependencies ·
-Project Setup & Files · Library Licences · Old JavaScript Libraries
-
-The CLI and MCP server audit a live website URL. Code scans (ZIP / GitHub)
-run in the web dashboard.
-
-## Plans and quota
-
-- **Free:** 3 scans per week. CLI/MCP scans draw from the same weekly pool
-  as dashboard scans — there is no separate API allowance.
-- **Pro:** higher limits and the full report (per-engine briefs, branded
-  PDF, copy-paste fix prompts). See pricing on
-  [hasvielstudio.site](https://hasvielstudio.site).
-- No account at all? A free guest scan runs in your browser at
-  [hasvielstudio.site](https://hasvielstudio.site).
-
-## Status — please read before installing
-
-Honest state of this package today:
-
-- The **npm package is not published yet**, and there are **no GitHub
-  releases yet**. `npx hasviel` will not work until the owner publishes.
-- The public API is being switched on by the owner. Until it is enabled,
-  API calls return `503 public_api_disabled`, and API keys cannot be
-  created yet. The free guest scan on the website works regardless.
-- **Install today** by cloning this repo (Node.js 18 or newer):
+> Honest status: the public API is switched on by the owner. Until then,
+> API calls return `503 public_api_disabled` and keys cannot be created.
+> The free browser guest scan works regardless. Nothing here fakes a scan.
 
 ```bash
 git clone https://github.com/hasvielsupport-droid/hasviel-studio-cli.git
 cd hasviel-studio-cli
-node bin/hasviel.mjs --help
+export HASVIEL_API_KEY=hs_live_...   # Dashboard > Settings > API keys
+node bin/hasviel.mjs audit https://your-site.com
 ```
 
-## Getting an API key
-
-Once the owner enables the public API:
-
-1. Create a free account at [hasvielstudio.site](https://hasvielstudio.site).
-2. Open **Dashboard > Settings > API keys** and create a key. Keys look
-   like `hs_live_...` and can be bound to one site host.
-3. Put the key in your environment — never in code or git:
+After npm publication the same command becomes:
 
 ```bash
-export HASVIEL_API_KEY=hs_live_...
+npx hasviel audit https://your-site.com
+npm install -g hasviel   # or install once
 ```
 
-Optional: `HASVIEL_API_BASE` overrides the API base URL
-(default `https://hasvielstudio.site/api/v1`).
+## What you get
 
-Without a key the CLI refuses to pretend: it prints these instructions and
-the free guest-scan link, and exits with code 1.
+<p align="center"><img src="assets/report-preview.svg" alt="Hasviel audit report preview with score and check areas" width="82%"></p>
 
-## CLI usage
+- A **score out of 100** and findings grouped by severity.
+- **Simplified mode** for founders, **Coder mode** with line-level detail.
+- A clear fix for every finding, plus **master prompts**: one combined
+  prompt and one per engine, ready to paste into Cursor, Claude Code,
+  Codex or any coding agent. Pro adds the full brief and branded PDF.
+- JSON output and CI exit codes, so a high-severity problem fails the build.
+
+## Real numbers, no inflated claims
+
+| | |
+|---|---|
+| Engines | **9** |
+| Check areas | **18** (13 website + 6 code; Old JS Libraries in both) |
+| Known problems looked for | **834** known vulnerabilities across 71 old JS libraries |
+| Leaked-key patterns hunted | **222** provider patterns (keys always hidden in reports) |
+| Lines of your code we run | **0** |
+
+**Website areas:** Network & Headers · TLS Certificate · Email & DNS ·
+HTTP Protocol · Exposure Checks (DAST) · Bug Hunter · SEO · Performance ·
+Accessibility · API Security · Privacy & Trackers · Subdomain Takeover ·
+Old JavaScript Libraries
+
+**Code areas (dashboard ZIP / GitHub):** Code Patterns (SAST) · Secrets in
+Code · Dependencies · Project Setup & Files · Library Licences · Old
+JavaScript Libraries
+
+## CLI
 
 ```bash
-# Audit a site and wait for the result (plain-language summary)
-node bin/hasviel.mjs audit https://example.com
-
-# Deep profile, machine-readable output for scripts
-node bin/hasviel.mjs audit https://example.com --profile deep --json
-
-# Start a scan without waiting, then check it later
-node bin/hasviel.mjs audit https://example.com --no-wait
-node bin/hasviel.mjs scan <scan-id>
-
-# Account, quota and key details; recent scans
-node bin/hasviel.mjs account
-node bin/hasviel.mjs scans --limit 20
+hasviel audit https://example.com                  # wait for result
+hasviel audit https://example.com --profile deep --json
+hasviel audit https://example.com --no-wait        # start, check later
+hasviel scan <scan-id>
+hasviel account                                    # quota + key details
+hasviel scans --limit 20
 ```
 
-`audit` options: `--profile quick|deep`, `--json`, `--no-wait`,
-`--timeout <seconds>` (default 300), and
-`--fail-on critical|high|medium|low|none` (default `high`).
+Options: `--profile quick|deep`, `--json`, `--no-wait`,
+`--timeout <seconds>`, `--fail-on critical|high|medium|low|none`
+(default `high`). Exit codes: `0` passed the gate, `2` findings at or above
+the gate, `1` error. GitHub Actions example:
+[examples/github-action.yml](examples/github-action.yml).
 
-Example output:
+## MCP for AI coding agents
 
-```
-Scan scan_1 — https://example.com/
-Status: completed (quick profile)
-Score: 72/100 — Medium risk
-Findings: 4 total (0 critical, 1 high, 2 medium, 0 low, 1 info)
-
-Top fixes:
-- [high] Missing security header
-  A protective header is missing.
-  Fix: Add the header.
-
-Full report: https://hasvielstudio.site/report/scan_1
-```
-
-### Exit codes (CI-friendly)
-
-| Code | Meaning |
-| ---- | ------- |
-| 0 | Scan completed and passed the `--fail-on` gate |
-| 2 | Findings at or above the `--fail-on` severity (default: high) |
-| 1 | Error — no key, bad URL, API error, timeout, or failed scan |
-
-So a CI step fails the build when a high or critical problem appears, and
-`--fail-on none` turns the gate off.
-
-## MCP usage
-
-The MCP server speaks JSON-RPC over stdio and exposes four tools:
-`audit_url` (`url`, optional `profile` — creates a scan and waits),
-`get_scan` (`id`), `list_scans` (optional `limit`), and `account`.
-
-Add it to your MCP client config (adjust the path to your clone):
+Four tools: `audit_url`, `get_scan`, `list_scans`, `account`.
 
 ```json
 {
@@ -148,55 +110,41 @@ Add it to your MCP client config (adjust the path to your clone):
 }
 ```
 
-Then ask your AI tool something like: *"Audit https://example.com with
-Hasviel Studio and fix the top issues."*
+Then tell your agent:
 
-## Security
+> Audit https://example.com with Hasviel Studio. Fix the critical and high
+> findings first, re-run the audit, and show me the score change.
 
-- The key is read **only** from the `HASVIEL_API_KEY` environment variable.
-  It is never printed, logged, or included in error messages.
-- Treat the key like a password. If it leaks, revoke it in
-  **Dashboard > Settings > API keys** and create a new one. Keys can be
-  bound to a single site host, which limits the damage if one escapes.
-- In CI, store the key in your CI provider's secret store, not in the repo.
-- Only scan sites you own or have permission to test. Starting a scan
-  confirms that authorisation.
+> Run a deep Hasviel audit, group the fixes by engine, and use the master
+> prompt from the report for each group.
+
+## Plans and quota
+
+Free: **3 scans per week**, one shared pool across browser, CLI and MCP.
+Pro: higher limits, full per-engine briefs, branded PDF and master prompts.
+See [hasvielstudio.site](https://hasvielstudio.site).
+
+## Safety and security
+
+- This repo contains **only the open clients**: CLI, MCP server, shared API
+  client and tests. No scanner, no private service code, no credentials.
+- Your key is read only from `HASVIEL_API_KEY`, never printed or logged.
+  Keys are scoped (`scans:create/read`, `account:read`), can be bound to one
+  site host, expire, and can be revoked instantly. See [SECURITY.md](SECURITY.md).
+- Only audit websites you own or are authorised to test.
 
 ## Development
 
 ```bash
-npm test   # node --test, against a local mock API — no key or network needed
+npm test              # mock API, no key or network needed
+npm pack --dry-run    # check exactly what would publish
 ```
 
-Layout: `lib/client.mjs` (shared API client), `bin/hasviel.mjs` (CLI),
-`mcp/server.mjs` (MCP server), `test/` (tests).
-
-## Release preparation (owner — not done yet)
-
-These steps are **not done**; they are listed so the owner can do them
-when ready:
-
-1. Enable the public API on the service (`PUBLIC_API_ENABLED`) and confirm
-   key creation works in Dashboard > Settings > API keys.
-2. Run `npm test`, bump the version in `package.json`, and check the
-   package contents with `npm pack --dry-run`.
-3. Publish to npm: `npm publish` (needs an npm account; the package name
-   is `hasviel`). Only after this does `npx hasviel` work.
-4. Tag the release and create a GitHub release, e.g.
-   `git tag v0.2.0 && git push origin v0.2.0`, then publish the release
-   notes on GitHub. Only after this do GitHub releases exist.
-5. Update the Status section above once 3 and 4 are real.
+Layout: `bin/` CLI · `mcp/` MCP server · `lib/` API client · `test/` tests ·
+`assets/` README images · `examples/` CI example · `docs/` publishing guide.
 
 ## License
 
-This repository's CLI/MCP code is **MIT licensed** — see [LICENSE](LICENSE).
-In plain words: anyone may use, copy, modify, merge, publish, distribute,
-sublicense and even sell copies of this client code, as long as the
-copyright and permission notice stay in the copies. It comes with **no
-warranty** of any kind.
-
-That license covers only this client code. The Hasviel Studio **service**
-itself is proprietary, and using the API is subject to the terms on
-[hasvielstudio.site](https://hasvielstudio.site). A later version of this
-client could be offered under different terms, but copies already released
-under MIT stay MIT.
+Client code is **MIT** — use, copy, modify and sell it, keeping the copyright
+notice; no warranty. The Hasviel Studio service itself is proprietary and API
+use follows the terms at [hasvielstudio.site](https://hasvielstudio.site).
