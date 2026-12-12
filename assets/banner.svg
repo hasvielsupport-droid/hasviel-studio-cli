@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420">
+<rect width="1280" height="420" fill="#06231a"/><circle cx="1080" cy="60" r="260" fill="#0d4a32"/><circle cx="1180" cy="360" r="180" fill="#145c3e"/>
+<text x="70" y="105" font-family="Arial" font-size="64" font-weight="800" fill="#ffffff">Hasviel Studio</text>
+<text x="72" y="160" font-family="Arial" font-size="34" fill="#a7e8c5">CLI + MCP website security &amp; SEO audit</text>
+<text x="72" y="225" font-family="Arial" font-size="25" fill="#e6fff1">Plain-language findings. Clear fixes. Copy-ready prompts.</text>
+<g font-family="Arial" font-size="24" font-weight="700"><rect x="70" y="275" width="250" height="58" rx="29" fill="#22c55e"/><text x="105" y="313" fill="#06231a">9 engines</text>
+<rect x="345" y="275" width="290" height="58" rx="29" fill="#dcfce7"/><text x="380" y="313" fill="#14532d">18 check areas</text>
+<rect x="660" y="275" width="330" height="58" rx="29" fill="#fef3c7"/><text x="695" y="313" fill="#713f12">834 known problems</text></g>
+<text x="72" y="385" font-family="monospace" font-size="24" fill="#bbf7d0">$ hasviel audit https://your-site.com</text></svg>
