@@ -1,0 +1,1 @@
+{"bin":{"hasviel":"bin/hasviel.mjs"},"description":"Hasviel Studio CLI — audit a website for security, SEO and health problems in plain language","engines":{"node":">=18"},"homepage":"https://hasvielstudio.site","keywords":["security","seo","audit","website-checker"],"license":"MIT","name":"hasviel","type":"module","version":"0.1.0"}
