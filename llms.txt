@@ -15,23 +15,46 @@
   Libraries; code: Code Patterns (SAST), Secrets in Code, Dependencies,
   Project Setup & Files, Library Licences
 
+## Services
+- Website Audit (live site: security, SEO, performance, accessibility, privacy)
+- Code Audit via ZIP upload (patterns, secrets, dependencies, licences)
+- GitHub repo connect, read-only GitHub App (setup being finalised; ZIP works today)
+- CLI for terminal/CI, MCP server for AI coding agents, public API + API Keys
+  (one key everywhere; scopes, expiry, site-binding, rotate/revoke, call counts)
+- WordPress plugin (submitted to WordPress.org, awaiting review, not launched)
+- Guest scan: no account, nothing saved, 1 per 24 hours per IP
+- Free report: score, severity chart, plain-language findings, JSON export
+- Pro report: full per-engine brief, line-level Coder detail, branded PDF,
+  copy-ready master prompts
+- Real user reviews and a free blog on the website
+- 9 engines / 18 check areas, 834 known problems, 222 leaked-key patterns,
+  0 lines of user code run
+
 ## Use
 - Browser (free guest scan): https://hasvielstudio.site
 - CLI: git clone https://github.com/hasvielsupport-droid/hasviel-studio-cli
   then `node bin/hasviel.mjs audit https://your-site.com`
   (npm `npx hasviel` after publication; not published yet)
 - MCP tools: audit_url, get_scan, list_scans, account
-- API key: Dashboard -> Settings -> API Keys; env HASVIEL_API_KEY
-- Free: 3 scans/week shared pool. Pro: higher limits, full briefs,
+- API key: account side menu -> API Keys page; env HASVIEL_API_KEY.
+  One key works across CLI, MCP, API and the WordPress plugin
+- Free: 2 scans in total, one shared pool across browser, CLI, MCP, API
+  and the WordPress plugin. Pro ($8.99): 200 scans a month in total,
+  full briefs,
   branded PDF, master prompts.
 
 ## Honest status
-- Public API is owner-switched; until enabled it returns
-  503 public_api_disabled and keys cannot be created.
+- Public API is live; keys are created on the API Keys page.
+- WordPress plugin submitted to WordPress.org, awaiting review (not launched).
+- GitHub repository connect (read-only GitHub App) setup being finalised;
+  ZIP upload code audit works today.
+- Pro checkout: Safepay hosted page; sandbox payment proven, production
+  onboarding in progress, live payment not open yet.
 - This repo holds only open MIT clients; no scanner/private code.
 - Only audit websites you own or are authorised to test.
 
 ## Docs
 - Install: docs/INSTALL.md
 - Agent prompts (token-saving): docs/AGENT-PROMPTS.md
+- Fix guide (minimal code, production readiness, design/copy): docs/FIX-GUIDE.md
 - Publishing: docs/PUBLISHING.md

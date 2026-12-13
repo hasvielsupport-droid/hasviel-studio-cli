@@ -38,14 +38,15 @@ terminal", or "Let my coding agent audit and fix my website."
 | npm / npx | `npx hasviel audit <url>` | **Not published yet** — owner step, see [docs/PUBLISHING.md](docs/PUBLISHING.md) |
 | AI agent (MCP) | Add the config below to your MCP client | Live in this repo |
 
-> Honest status: the public API is switched on by the owner. Until then,
-> API calls return `503 public_api_disabled` and keys cannot be created.
-> The free browser guest scan works regardless. Nothing here fakes a scan.
+> Honest status: the public API is live — create a key on the **API Keys**
+> page in your account (side menu → API Keys) and the same key works in
+> the CLI, MCP, API and WordPress plugin. The free browser guest scan
+> works without an account. Nothing here fakes a scan.
 
 ```bash
 git clone https://github.com/hasvielsupport-droid/hasviel-studio-cli.git
 cd hasviel-studio-cli
-export HASVIEL_API_KEY=hs_live_...   # Dashboard > Settings > API keys
+export HASVIEL_API_KEY=hs_live_...   # account side menu > API Keys
 node bin/hasviel.mjs audit https://your-site.com
 ```
 
@@ -56,6 +57,29 @@ npx hasviel audit https://your-site.com
 npm install -g hasviel   # or install once
 ```
 
+## Services — everything Hasviel Studio provides
+
+| Service | What it does | Status |
+|---|---|---|
+| Website Audit | Live-site audit: security, SEO, performance, accessibility, privacy | Live |
+| Code Audit (ZIP) | Upload a project ZIP for code patterns, secrets, dependencies, licences | Live |
+| GitHub repo connect | Read-only GitHub App repo audits | Setup being finalised — ZIP route works today |
+| CLI | Terminal / CI audits with JSON output and exit-code gates | Live in this repo (npm not published yet) |
+| MCP Server | `audit_url`, `get_scan`, `list_scans`, `account` tools for AI coding agents | Live in this repo |
+| API + API Keys | One key for CLI, MCP, API and plugin; scopes, expiry, site-binding, rotate/revoke, per-endpoint call counts | Live |
+| WordPress Plugin | Scan your own site from wp-admin with your API key | Submitted to WordPress.org, awaiting review — not launched |
+| Guest scan | No account, nothing saved, 1 scan per 24 hours per IP | Live |
+| Free report | Score, severity chart, plain-language findings, JSON export | Live — 2 scans in total |
+| Pro report | Full per-engine brief, line-level Coder detail, branded PDF, copy-ready master prompts | Pro $8.99, 200 scans/month; live payment not open yet (Safepay production onboarding in progress) |
+| Reviews | Real user reviews on the site, published directly | Live |
+| Blog | Free guides on security, SEO and fixing audit findings | Live |
+
+Under the hood: **9 engines / 18 check areas**, **834** known problems
+across 71 old JS libraries, **222** leaked-key patterns, and **0 lines of
+your code run**. One shared quota pool everywhere: Free **2 scans in
+total** (lifetime), Pro **200 scans a month** — renewing early gives a
+fresh 200 straight away.
+
 ## What you get
 
 Sample findings only — shown for `example.com`, with **no sensitive data**:
@@ -65,7 +89,7 @@ show the kind of findings Hasviel reports and how each one can be fixed.
 | Free findings | Pro findings |
 |---|---|
 | <img src="assets/free-findings.svg" alt="Free plan sample findings with score, severity counts and plain-language fixes; master prompts unlock with Pro" width="100%"> | <img src="assets/pro-findings.svg" alt="Pro plan sample findings with full per-engine brief, branded PDF and copy-ready master prompts" width="100%"> |
-| Score, severity counts, plain-language findings and fix direction, chart + JSON export. **3 scans per week.** | Full per-engine brief, line-level Coder detail, branded PDF, higher limits, and **copy-ready master prompts**. |
+| Score, severity counts, plain-language findings and fix direction, chart + JSON export. **2 scans in total, free.** | Full per-engine brief, line-level Coder detail, branded PDF, **200 scans a month**, and **copy-ready master prompts**. |
 
 > **Master prompts are a Pro feature.** Free shows what was found and the
 > fix direction; to view and copy the master prompts — one combined prompt
@@ -145,7 +169,7 @@ JavaScript libraries, plus code areas (patterns, secrets, dependencies,
 project setup, licences) in the dashboard.
 
 **How do I audit a website from the terminal?** Clone this repo, set
-`HASVIEL_API_KEY` from Dashboard → Settings → API Keys, then run
+`HASVIEL_API_KEY` from the API Keys page in your account, then run
 `node bin/hasviel.mjs audit https://your-site.com`. After npm publication:
 `npx hasviel audit https://your-site.com`.
 
@@ -153,16 +177,19 @@ project setup, licences) in the dashboard.
 gets `audit_url`, `get_scan`, `list_scans` and `account` tools and can
 audit, fix with the master prompts, and re-audit.
 
-**Is it free?** Free plan: 3 scans per week shared across browser, CLI
-and MCP, plus a free guest scan in the browser. Pro adds higher limits,
-full per-engine briefs, branded PDF and master prompts.
+**Is it free?** Free plan: 2 scans in total, one shared pool across
+browser, CLI, MCP, API and the WordPress plugin, plus a free guest
+scan in the browser. After that, Pro ($8.99) gives 200 scans a month
+and adds full per-engine briefs, branded PDF and master prompts.
 
 **Does it run my code?** No — 0 lines of your code are run. Only audit
 websites you own or are authorised to test.
 
-**Why did my API call return 503?** The public API is switched on by the
-owner (`PUBLIC_API_ENABLED`); until then keys cannot be created and the
-API returns `503 public_api_disabled`. The browser guest scan still works.
+**Where do I get a key?** Sign in, open **API Keys** in the account
+side menu, and create one. The key is shown once; only its hash is
+stored. You can replace (rotate) it if you lose it — the old key stops
+working immediately — set an expiry, bind it to one site, and see
+per-endpoint call counts and quota use on the same page.
 
 ## Packages
 
@@ -170,12 +197,21 @@ API returns `503 public_api_disabled`. The browser guest scan still works.
 |---|---|---|
 | `hasviel` (npm) | CLI + MCP server + API client in one package | **Not published yet** — owner step, see [docs/PUBLISHING.md](docs/PUBLISHING.md). Use the git clone route in [docs/INSTALL.md](docs/INSTALL.md) today |
 | GitHub release | Tagged source releases of this repo | [Releases](https://github.com/hasvielsupport-droid/hasviel-studio-cli/releases) |
-| WordPress plugin | Scan your own site from wp-admin with an API key | Prepared separately; needs the public API switched on |
+| WordPress plugin | Scan your own site from wp-admin with an API key | Submitted to WordPress.org, awaiting review — not launched yet |
 | Browser | Free guest scan, nothing to install | Live at [hasvielstudio.site](https://hasvielstudio.site) |
 
 Install guides for every route, plus troubleshooting:
 [docs/INSTALL.md](docs/INSTALL.md). Token-saving agent prompt patterns:
-[docs/AGENT-PROMPTS.md](docs/AGENT-PROMPTS.md).
+[docs/AGENT-PROMPTS.md](docs/AGENT-PROMPTS.md). How to fix findings the
+smart way — minimal code, production-readiness, design and copy rules:
+[docs/FIX-GUIDE.md](docs/FIX-GUIDE.md).
+
+Also in the dashboard: connect a **GitHub repository** for code audits
+(read-only GitHub App; setup is being finalised — the ZIP upload route
+works today), and the **Services** menu (Website Audit, Code Audit,
+CLI, MCP Server, WordPress Plugin). Pro checkout runs on Safepay's
+hosted page; a sandbox test payment has been proven end to end and
+production onboarding is in progress, so live payment is not open yet.
 
 ## Contributors
 
@@ -187,8 +223,12 @@ only the open clients.
 
 ## Plans and quota
 
-Free: **3 scans per week**, one shared pool across browser, CLI and MCP.
-Pro: higher limits, full per-engine briefs, branded PDF and master prompts.
+Free: **2 scans in total** (lifetime), one shared pool across browser,
+CLI, MCP, API and the WordPress plugin. After that, a paid plan is
+required — there is no weekly reset.
+Pro ($8.99): **200 scans per month** in total across all surfaces,
+resetting each month (renewing early gives a fresh 200 straight away),
+full per-engine briefs, branded PDF and master prompts.
 See [hasvielstudio.site](https://hasvielstudio.site).
 
 ## Safety and security
