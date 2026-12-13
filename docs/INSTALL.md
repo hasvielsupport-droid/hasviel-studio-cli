@@ -2,12 +2,22 @@
 
 Pick the row that matches you. Every route talks to the same Hasviel
 Studio API (`https://hasvielstudio.site/api/v1`) and shares one quota
-pool: Free is 3 scans per week across browser, CLI and MCP together.
+pool: Free is 2 scans in total across browser, CLI, MCP, API and the
+WordPress plugin together. Pro ($8.99) is 200 scans a month in total.
 
-> Honest status: the public API is switched on by the owner. Until then
-> API calls return `503 public_api_disabled` and keys cannot be created.
-> The free browser guest scan works regardless. npm is **not published
-> yet**, so `npx hasviel` does not work today — use the git route below.
+> Honest status: the public API is live. npm is **not published yet**,
+> so `npx hasviel` does not work today — use the git route below. The
+> WordPress plugin is submitted to WordPress.org and awaiting review,
+> not launched yet.
+
+All services, one account and one quota pool: Website Audit, Code Audit
+(ZIP upload; GitHub repo connect setup is being finalised), CLI, MCP
+Server, API + API Keys, and the WordPress Plugin (submitted, awaiting
+review). Guest scan needs no account (1 per 24 hours per IP, nothing
+saved). Free report: chart + JSON export. Pro report: full brief,
+branded PDF, master prompts. 9 engines / 18 check areas, 834 known
+problems, 222 leaked-key patterns, 0 lines of your code run. Reviews
+and the blog are on the website.
 
 ## 1. Browser (nothing to install)
 
@@ -18,18 +28,20 @@ history and an API key.
 ## 2. Get your API key (needed for CLI, MCP, CI, WordPress)
 
 1. Sign in at hasvielstudio.site.
-2. Dashboard → **Settings → API Keys → Create Key**.
+2. Account side menu → **API Keys → Create Key**.
 3. Copy the key once — it is shown only one time. Store it like a
    password. You can bind it to one site host, set an expiry
    (30/90/365 days or never) and revoke it instantly.
-4. Usage, scans left and expiry notices live in the same Settings
-   section, and you get an email before a key expires or quota runs out.
+4. Usage, scans left, per-endpoint call counts and expiry notices live
+   on the same API Keys page, and you get an email before a key expires
+   or quota runs out. Lost the key? Use **Replace Key** — the old key
+   stops working immediately.
 
 Never paste the key into chat, code or a public repo. Use an
 environment variable:
 
 ```bash
-export HASVIEL_API_KEY=hs_live_...   # your key, from Settings
+export HASVIEL_API_KEY=hs_live_...   # your key, from the API Keys page
 ```
 
 ## 3. Terminal (CLI)
@@ -87,7 +99,7 @@ fails the build — no dashboard visit needed.
 
 | Symptom | Meaning | Fix |
 |---|---|---|
-| `503 public_api_disabled` | Owner has not switched the API on yet | Use the browser guest scan; try again later |
-| `401` | Key missing, wrong, expired or revoked | Create a fresh key in Settings, update the env var |
-| Quota error | Free 3 scans/week used up | Wait for the renew date in Settings, or upgrade to Pro |
+| `503` | Service temporarily unavailable | Try again later; the browser guest scan is a fallback |
+| `401` | Key missing, wrong, expired or revoked | Create or replace the key on the API Keys page, update the env var |
+| Quota error | Free 2 scans used up, or Pro 200/month used up | Upgrade to Pro, or renew early for a fresh 200 |
 | Key works for one site only | Key is bound to that host | Use it for that site, or create an unbound key |
