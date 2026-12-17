@@ -19,7 +19,7 @@ test("audit waits, prints plain language, exits 2 on high findings (default gate
     const env = { HASVIEL_API_KEY: "hs_live_test", HASVIEL_API_BASE: api.base };
     const gated = await run(["audit", "https://example.com"], env);
     assert.equal(gated.code, 2);
-    assert.match(gated.stdout, /Score: 72\/100/);
+    assert.match(gated.stdout, /Page score: 72\/100/);
     assert.match(gated.stdout, /Top fixes:/);
     assert.match(gated.stdout, /Full report: https:\/\/hasvielstudio\.site\/report\/scan_1/);
     assert.ok(!gated.stdout.includes("hs_live_test") && !gated.stderr.includes("hs_live_test"));
@@ -40,16 +40,16 @@ test("account, scans, scan, help, version", async () => {
     const env = { HASVIEL_API_KEY: "hs_live_test", HASVIEL_API_BASE: api.base };
     assert.match((await run(["account"], env)).stdout, /Plan: free/);
     assert.match((await run(["scans", "--limit", "5"], env)).stdout, /scan_1/);
-    assert.match((await run(["scan", "scan_1"], env)).stdout, /Score: 72/);
+    assert.match((await run(["scan", "scan_1"], env)).stdout, /Page score: 72/);
     assert.match((await run(["--help"], env)).stdout, /hasviel audit/);
-    assert.equal((await run(["--version"], env)).stdout.trim(), "0.2.0");
+    assert.equal((await run(["--version"], env)).stdout.trim(), "0.3.0");
   } finally { api.close(); }
 });
 
 test("no key: honest instructions, guest link, exit 1, no scan claimed", async () => {
   const res = await run(["audit", "https://example.com"], { HASVIEL_API_KEY: "" });
   assert.equal(res.code, 1);
-  assert.match(res.stderr, /Settings > API keys/);
+  assert.match(res.stderr, /API Keys page/);
   assert.match(res.stderr, /HASVIEL_API_KEY/);
   assert.match(res.stderr, /free guest scan/);
   assert.match(res.stderr, /No scan was run/);
