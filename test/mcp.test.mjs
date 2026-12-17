@@ -37,7 +37,7 @@ test("MCP initialize, ping, tools/list, tools/call; notifications silent; bad JS
     assert.deepEqual(byId.get(3).result.tools.map((t) => t.name), ["audit_url", "get_scan", "list_scans", "account"]);
     const audit = JSON.parse(byId.get(4).result.content[0].text);
     assert.equal(audit.scan.status, "completed");
-    assert.match(audit.summary, /Score: 72/);
+    assert.match(audit.summary, /Page score: 72/);
     assert.equal(JSON.parse(byId.get(5).result.content[0].text).account.plan, "free");
     assert.equal(byId.get(6).error.code, -32601);
     assert.ok(replies.some((r) => r.error?.code === -32700));
