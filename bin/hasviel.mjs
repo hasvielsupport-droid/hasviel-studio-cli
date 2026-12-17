@@ -4,7 +4,12 @@
 import { createClient, formatScanHuman, meetsThreshold, HasvielError, VERSION, GUEST_SCAN_URL } from "../lib/client.mjs";
 
 const HELP = `Hasviel Studio CLI ${VERSION}
-Audit a website for security, SEO and health problems, explained in plain language.
+Audit a website for security, SEO, page score, JavaScript and Design
+Quality problems, explained in plain language. The scan itself runs on
+Hasviel Studio (11 engines, 19 check areas); this CLI starts it via the
+API and shows the score, engine scores and top fixes — it runs no local
+checks. Full per-engine brief and 15 copy-ready fix prompts are in the
+report (Pro).
 
 Usage:
   hasviel audit <url> [--profile quick|deep] [--json] [--no-wait]
@@ -22,11 +27,13 @@ severity exist, the exit code is 2. Use --fail-on none to always pass.
 Exit codes: 0 = completed/passed, 2 = fail-on threshold met, 1 = error.
 
 Authentication:
-  Create an API key in the dashboard (Settings > API keys) at
-  https://hasvielstudio.site once the owner enables the public API, then:
+  Create an API key on the API Keys page in your account at
+  https://hasvielstudio.site, then:
     export HASVIEL_API_KEY=hs_live_...
   Optional: HASVIEL_API_BASE overrides the API base URL
-  (default https://hasvielstudio.site/api/v1).
+  (default https://hasvielstudio.site/api/v1). It must be https://
+  (http:// is accepted only for localhost, for local development);
+  the key is never sent over plain HTTP or to a private address.
   No key? Run a free guest scan in your browser: ${GUEST_SCAN_URL}
 
 Only scan websites you own or are authorised to test.`;
@@ -41,7 +48,9 @@ function parseArgs(argv) {
       if (["json", "no-wait", "help", "version"].includes(name)) flags[name] = true;
       else if (["profile", "timeout", "fail-on", "limit"].includes(name)) {
         flags[name] = inline ?? argv[++i];
-        if (flags[name] === undefined) throw new HasvielError(`--${name} needs a value.`, { code: "bad_args" });
+        if (flags[name] === undefined || flags[name].startsWith("--")) {
+          throw new HasvielError(`--${name} needs a value.`, { code: "bad_args" });
+        }
       } else throw new HasvielError(`Unknown option: --${name}\n\n${HELP}`, { code: "bad_args" });
     } else positional.push(arg);
   }
@@ -59,6 +68,13 @@ async function main() {
 
   if (flags.version || command === "version") { console.log(VERSION); return 0; }
   if (flags.help || command === "help" || !command) { console.log(HELP); return command || flags.help ? 0 : 1; }
+
+  const arity = { audit: 2, scan: 2, account: 1, scans: 1 };
+  if (command in arity && positional.length > arity[command]) {
+    throw new HasvielError(
+      `Unexpected extra argument(s) for "${command}": ${positional.slice(arity[command]).join(" ")}\n\n${HELP}`,
+      { code: "bad_args" });
+  }
 
   const client = createClient();
   const pollMs = Number(process.env.HASVIEL_POLL_MS) || 2000;
