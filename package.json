@@ -1,7 +1,7 @@
 {
   "name": "hasviel",
-  "version": "0.2.0",
-  "description": "Website security, SEO and health audit CLI and MCP server for AI coding agents \u2014 plain-language findings, clear fixes and copy-ready master prompts",
+  "version": "0.3.0",
+  "description": "Website security, SEO, page score, JavaScript and Design Quality audit CLI and MCP server for AI coding agents \u2014 11 engines, 19 check areas, plain-language findings and 15 copy-ready fix prompts (Pro)",
   "type": "module",
   "main": "lib/client.mjs",
   "exports": {
@@ -12,14 +12,18 @@
   },
   "files": [
     "CHANGELOG.md",
+    "CONTRIBUTING.md",
     "LICENSE",
     "README.md",
+    "SECURITY.md",
     "assets",
     "bin",
     "docs/AGENT-PROMPTS.md",
+    "docs/FIX-GUIDE.md",
     "docs/INSTALL.md",
+    "docs/PUBLISHING.md",
+    "examples/github-action.yml",
     "lib",
-    "logo.png",
     "mcp",
     "llms.txt"
   ],
@@ -67,7 +71,10 @@
     "subdomain-takeover",
     "website-monitoring",
     "plain-language",
-    "fix-prompts"
+    "fix-prompts",
+    "design-quality",
+    "javascript-check",
+    "page-score"
   ],
   "publishConfig": {
     "access": "public"
